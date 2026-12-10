@@ -92,6 +92,18 @@ class Database:
                 UNIQUE(tipo, id_usuario)
             );
         """)
+        # --------------------- Tabela Favorito ---------------------
+        cls.execute("""
+            CREATE TABLE IF NOT EXISTS favorito (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id_cliente INTEGER NOT NULL,
+                id_profissional INTEGER NOT NULL,
+
+                FOREIGN KEY (id_cliente) REFERENCES cliente(id) ON DELETE CASCADE,
+                FOREIGN KEY (id_profissional) REFERENCES profissional(id) ON DELETE CASCADE,
+                UNIQUE(id_cliente, id_profissional)
+            );
+        """)
 if __name__ == "__main__":
     Database.abrir()
     Database.criar_tabelas()
