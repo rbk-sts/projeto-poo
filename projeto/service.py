@@ -10,6 +10,8 @@ from models.profissional import Profissional
 from dao_sql.profissionaldao import ProfissionalDAO
 from dao_sql.fotodao import FotoDAO
 from datetime import datetime, timedelta
+from models.favorito import Favorito
+from dao_sql.favoritodao import FavoritoDAO
 
 class Service:
     @staticmethod
@@ -340,3 +342,21 @@ class Service:
 
 
         return resultado
+
+
+    @staticmethod
+    def favorito_inserir(id_cliente, id_profissional):
+        if FavoritoDAO.existe(id_cliente, id_profissional):
+            return False
+
+        obj = Favorito(0, id_cliente, id_profissional)
+        FavoritoDAO.inserir(obj)
+        return True
+
+    @staticmethod
+    def favorito_listar_por_cliente(id_cliente):
+        return FavoritoDAO.listar_por_cliente(id_cliente)
+
+    @staticmethod
+    def favorito_excluir(id_cliente, id_profissional):
+        FavoritoDAO.excluir(id_cliente, id_profissional)

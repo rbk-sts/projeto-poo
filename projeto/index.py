@@ -16,6 +16,7 @@ from templates.confirmarservicoui import ConfirmarServicoUI
 from templates.totalizaratendimentosprofissionaisui import TotalizarAtendimentosProfissionaisUI
 from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
 from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
+from templates.favoritoui import FavoritosUI
 from service import Service
 import streamlit as st
 
@@ -31,6 +32,16 @@ class IndexUI:
         if op == "Meus Dados": PerfilClienteUI.main()
         if op == "Agendar Serviço": AgendarServicoUI.main()
         if op == "Meus Serviços": VisualizarMeusServicosUI.main()
+
+
+    def menu_cliente():
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Profissionais Favoritos"
+        ])
+        if op == "Meus Dados": PerfilClienteUI.main()
+        if op == "Agendar Serviço": AgendarServicoUI.main()
+        if op == "Meus Serviços": VisualizarMeusServicosUI.main()
+        if op == "Profissionais Favoritos": FavoritosUI.main()
+
 
     def menu_profissional():
         op = st.sidebar.selectbox("Menu", ["Meus Dados", "Abrir Agenda", "Minha Agenda", "Confirmar Serviço", "Totalizar Meus Atendimentos"])
